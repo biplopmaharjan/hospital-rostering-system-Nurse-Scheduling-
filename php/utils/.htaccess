@@ -1,0 +1,11 @@
+# Deny direct access to utility scripts
+# These should only be accessed by administrators when needed
+
+# For Apache 2.2
+Order Deny,Allow
+Deny from all
+
+# For Apache 2.4+
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>

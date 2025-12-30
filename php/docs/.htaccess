@@ -1,0 +1,12 @@
+# Deny access to documentation files from web
+<FilesMatch "\.(md|sql)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# For Apache 2.4+
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.(md|sql)$">
+        Require all denied
+    </FilesMatch>
+</IfModule>

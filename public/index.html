@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Nurse Scheduling System</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>Hospital Nurse Scheduling</h1>
+                <p class="login-subtitle">Sign in to your account</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" placeholder="Enter your email" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <span id="loginBtnText">Login</span>
+                    <span id="loginBtnSpinner" class="spinner hidden"></span>
+                </button>
+                <div id="loginError" class="error-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardPage" class="page hidden">
+        <nav class="navbar">
+            <div class="nav-brand">Hospital Scheduling</div>
+            <div class="nav-user">
+                <span id="userName"></span>
+                <span id="userRole" class="role-badge"></span>
+                <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="sidebar">
+                <button id="adminDashboardBtn" class="nav-btn hidden" data-page="adminDashboard">Dashboard</button>
+                <button id="nurseHomeBtn" class="nav-btn hidden" data-page="nurseHome">Home</button>
+                <button class="nav-btn" data-page="schedules">My Schedule</button>
+                <button id="adminWardsBtn" class="nav-btn hidden" data-page="wards">Wards</button>
+                <button id="adminPatientsBtn" class="nav-btn hidden" data-page="patients">Patients</button>
+                <button id="adminSchedulesBtn" class="nav-btn hidden" data-page="schedules">Schedules</button>
+                <button id="adminNav" class="nav-btn hidden" data-page="admin">Admin Panel</button>
+            </div>
+
+            <div class="main-content">
+                <!-- Admin Dashboard View -->
+                <div id="adminDashboardView" class="view hidden">
+                    <h2>Admin Dashboard</h2>
+                    <div class="dashboard-welcome">
+                        <p>Welcome, <strong id="adminWelcomeName"></strong>! Manage the hospital scheduling system.</p>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3 id="totalWards">-</h3>
+                            <p>Total Wards</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="totalPatients">-</h3>
+                            <p>Total Patients</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="totalNurses">-</h3>
+                            <p>Total Nurses</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="upcomingShifts">-</h3>
+                            <p>Upcoming Shifts</p>
+                        </div>
+                    </div>
+                    <div class="dashboard-actions">
+                        <h3>Quick Actions</h3>
+                        <div class="action-buttons">
+                            <button class="action-btn" onclick="navigateToPage('wards')">
+                                <span class="action-icon">🏥</span>
+                                <span>Manage Wards</span>
+                            </button>
+                            <button class="action-btn" onclick="navigateToPage('patients')">
+                                <span class="action-icon">👥</span>
+                                <span>Manage Patients</span>
+                            </button>
+                            <button class="action-btn" onclick="navigateToPage('schedules')">
+                                <span class="action-icon">📅</span>
+                                <span>Generate Schedule</span>
+                            </button>
+                            <button class="action-btn" onclick="navigateToPage('admin')">
+                                <span class="action-icon">👤</span>
+                                <span>Manage Users</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nurse Home Page View -->
+                <div id="nurseHomeView" class="view hidden">
+                    <h2>My Home</h2>
+                    <div class="dashboard-welcome">
+                        <p>Welcome back, <strong id="nurseWelcomeName"></strong>! View your schedule and assignments.</p>
+                    </div>
+                    <div class="nurse-stats-grid">
+                        <div class="stat-card">
+                            <h3 id="myUpcomingShifts">-</h3>
+                            <p>Upcoming Shifts</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="myThisWeekShifts">-</h3>
+                            <p>This Week</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3 id="myTotalShifts">-</h3>
+                            <p>Total Assigned</p>
+                        </div>
+                    </div>
+                    <div class="nurse-schedule-preview">
+                        <h3>My Upcoming Schedule</h3>
+                        <div id="nurseSchedulePreview" class="schedule-preview-list"></div>
+                        <button class="btn btn-primary" onclick="navigateToPage('schedules')">View Full Schedule</button>
+                    </div>
+                </div>
+
+                <!-- Wards View -->
+                <div id="wardsView" class="view hidden">
+                    <div class="view-header">
+                        <h2>Wards</h2>
+                        <button id="addWardBtn" class="btn btn-primary hidden">Add Ward</button>
+                    </div>
+                    <div id="wardsList" class="cards-container"></div>
+                </div>
+
+                <!-- Patients View -->
+                <div id="patientsView" class="view hidden">
+                    <div class="view-header">
+                        <h2>Patients</h2>
+                        <button id="addPatientBtn" class="btn btn-primary hidden">Add Patient</button>
+                    </div>
+                    <div id="patientsList" class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Ward</th>
+                                    <th>Priority</th>
+                                    <th>Condition</th>
+                                    <th>Admission Date</th>
+                                    <th id="patientActionsHeader" class="hidden">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patientsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Schedules View -->
+                <div id="schedulesView" class="view hidden">
+                    <div class="view-header">
+                        <h2>Schedules</h2>
+                        <div>
+                            <input type="date" id="scheduleStartDate">
+                            <input type="date" id="scheduleEndDate">
+                            <input type="number" id="nursesPerShift" placeholder="Nurses/Shift" min="1" value="2">
+                            <button id="generateScheduleBtn" class="btn btn-primary hidden">Generate Schedule</button>
+                            <button id="viewMyScheduleBtn" class="btn btn-secondary">My Schedule</button>
+                        </div>
+                    </div>
+                    <div id="schedulesList" class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Shift</th>
+                                    <th>Nurse</th>
+                                    <th>Ward</th>
+                                    <th id="scheduleActionsHeader" class="hidden">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="schedulesTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Admin View -->
+                <div id="adminView" class="view hidden">
+                    <div class="view-header">
+                        <h2>Admin Panel</h2>
+                    </div>
+                    <div class="admin-section">
+                        <h3>Users</h3>
+                        <button id="addUserBtn" class="btn btn-primary">Add User</button>
+                        <div id="usersList" class="table-container">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Username</th>
+                                        <th>Full Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modalOverlay" class="modal-overlay hidden">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle"></h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+

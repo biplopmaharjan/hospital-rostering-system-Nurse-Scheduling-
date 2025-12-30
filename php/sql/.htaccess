@@ -1,0 +1,12 @@
+# Deny access to SQL files
+<FilesMatch "\.sql$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# Alternative for Apache 2.4+
+<IfModule mod_authz_core.c>
+    <FilesMatch "\.sql$">
+        Require all denied
+    </FilesMatch>
+</IfModule>
